@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'motion/react';
 import { Logo } from './Logo';
 import Link from 'next/link';
 import { useState, useRef, useEffect } from 'react';
@@ -40,19 +41,26 @@ const Navbar = () => {
     return (
         <nav className="sticky top-0 py-4 md:py-6 z-50  ">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between gap-4 bg-white/5 py-2 px-4 sm:px-6 md:px-8 rounded-2xl sm:rounded-3xl md:rounded-4xl border border-white/10 backdrop-invert-10 backdrop-blur-sm">
+                <motion.div
+                    className="flex items-center justify-between gap-4 bg-white/5 py-2 px-4 sm:px-6 md:px-8 rounded-2xl sm:rounded-3xl md:rounded-4xl border border-white/10 backdrop-invert-20 backdrop-blur-sm"
+                    initial={{ opacity: 0, y: '-1rem' }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
                     <Logo />
 
                     {/* Desktop nav links - hidden on mobile/tablet */}
                     <ul className="hidden lg:flex gap-6 xl:gap-10 font-light">
                         {navLinks.map((link) => (
                             <li key={link.href}>
-                                <Link
-                                    href={link.href}
-                                    className="hover:opacity-80 transition-opacity whitespace-nowrap"
-                                >
-                                    {link.label}
-                                </Link>
+                                <motion.div whileHover={{ y: -2 }} transition={{ type: 'spring', stiffness: 400, damping: 17 }}>
+                                    <Link
+                                        href={link.href}
+                                        className="hover:opacity-80 transition-opacity whitespace-nowrap block"
+                                    >
+                                        {link.label}
+                                    </Link>
+                                </motion.div>
                             </li>
                         ))}
                     </ul>
@@ -94,7 +102,7 @@ const Navbar = () => {
                             ref={popoverRef}
                             role="menu"
                             aria-orientation="vertical"
-                            className={`absolute right-0 top-full z-50 mt-2 min-w-48 rounded-xl border border-white/10 bg-popover/95 shadow-lg backdrop-blur-md transition-all duration-200 ease-out ${
+                            className={`absolute right-0 top-full z-50 mt-2 min-w-48 rounded-xl border border-white/10 bg-white/90 shadow-lg backdrop-blur-lg transition-all duration-200 ease-out ${
                                 isMenuOpen
                                     ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
                                     : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
@@ -116,7 +124,7 @@ const Navbar = () => {
                             </ul>
                         </div>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </nav>
     );
