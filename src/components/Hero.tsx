@@ -49,14 +49,14 @@ const Hero = () => {
                         <GradientText
                             colors={["#5227FF", "#FF9FFC", "#B19EEF"]}
                             animationSpeed={8}
-                            className="text-5xl sm:text-2xl md:text-[2.75rem] font-semibold leading-tight sm:leading-snug">
+                            className="text-5xl sm:text-2xl md:text-[2.25rem] font-semibold leading-tight sm:leading-snug">
                             We Build Scalable Software & AI Systems for Growing Businesses
                         </GradientText>
                     </motion.div>
                     <motion.p
                         variants={fadeUp}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="text-2xl sm:text-base lg:text-lg font-light"
+                        className="text-xl sm:text-base lg:text-lg font-light"
                     >
                         From custom web applications to intelligent AI solutions, MackBees helps startups and enterprises turn ideas into production-ready software.
                     </motion.p>
